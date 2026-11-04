@@ -1,3 +1,4 @@
+envios/Envios$Estado.class
 com/systempaq/exceptions/NonexistentEntityException.class
 paquetes/PaquetesData.class
 com/util/PequetesDataJpaController.class

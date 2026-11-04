@@ -5,6 +5,7 @@
     <class>user.Usuarios</class>
     <class>paquetes.PaquetesData</class>
     <class>envios.EnviosDb</class>
+    <class>destinatarios.Destinatarios</class>
     <exclude-unlisted-classes>true</exclude-unlisted-classes>
     <properties>
       <property name="eclipselink.logging.level" value="FINE"/>

@@ -43,13 +43,13 @@ public class Paquetes {
         valor = scan_text.nextFloat();
         System.out.println("El paquete que usted ingreso necesita un destinatario, desea agregarlo? y/n: ");
         dest = scan_text.next().charAt(0);
-        if (dest == 'y'){
-            SysDestinatarios.data_input_destinarios(id);
-        }else{
-            System.out.println("[!] Recuerde más trade agregar un destinatario."); 
-       }
         PaquetesData paquetes = new PaquetesData(id,Codigo.generateRandomCode(),descripcion,largo,peso,ancho,alto,valor);
         userCreatePaquetes(paquetes);
+        if (dest == 'y'){
+            SysDestinatarios.data_input_destinarios(id,paquetes.getId_paquete());
+        }else{
+            System.out.println("[!] Recuerde más trade agregar un destinatario."); 
+        }
         
     }
     

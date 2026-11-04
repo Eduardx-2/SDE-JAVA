@@ -6,11 +6,14 @@ package envios;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 /**
@@ -29,33 +32,25 @@ public class EnviosDb implements Serializable{
     private int id_paquete;
     @Column(name = "id_usuario")
     private int id_usuario;
-    @Column(name = "destinatario")
-    private String destinatario;
-    @Column(name = "direccion")
-    private String direccion;
-    @Column(name = "estado")
-    private String estado;
+    @Enumerated(EnumType.STRING)
+    private Envios.Estado estado;
     @Column(name = "fecha_envio")
-    private LocalDateTime fecha_envio;
+    private LocalDate fecha_envio;
     @Column(name = "fecha_entrega")
-    private LocalDateTime fecha_entrega;
+    private LocalDate fecha_entrega;
 
     public EnviosDb(){
         
     }
-
-    public EnviosDb(String codigo_seguimiento, int id_paquete, int id_usuario, String destinatario, String direccion, String estado, LocalDateTime fecha_envio, LocalDateTime fecha_entrega) {
+    
+    public EnviosDb(String codigo_seguimiento, int id_paquete, int id_usuario, Envios.Estado estado, LocalDate fecha_envio, LocalDate fecha_entrega) {
         this.codigo_seguimiento = codigo_seguimiento;
         this.id_paquete = id_paquete;
         this.id_usuario = id_usuario;
-        this.destinatario = destinatario;
-        this.direccion = direccion;
         this.estado = estado;
         this.fecha_envio = fecha_envio;
         this.fecha_entrega = fecha_entrega;
     }
-    
-    
 
     public int getId_envio() {
         return id_envio;
@@ -89,46 +84,35 @@ public class EnviosDb implements Serializable{
         this.id_usuario = id_usuario;
     }
 
-    public String getDestinatario() {
-        return destinatario;
-    }
-
-    public void setDestinatario(String destinatario) {
-        this.destinatario = destinatario;
-    }
-
-    public String getDireccion() {
-        return direccion;
-    }
-
-    public void setDireccion(String direccion) {
-        this.direccion = direccion;
-    }
-
-    public String getEstado() {
+    public Envios.Estado getEstado() {
         return estado;
     }
 
-    public void setEstado(String estado) {
+    public void setEstado(Envios.Estado estado) {
         this.estado = estado;
     }
 
-    public LocalDateTime getFecha_envio() {
+    public LocalDate getFecha_envio() {
         return fecha_envio;
     }
 
-    public void setFecha_envio(LocalDateTime fecha_envio) {
+    public void setFecha_envio(LocalDate fecha_envio) {
         this.fecha_envio = fecha_envio;
     }
 
-    public LocalDateTime getFecha_entrega() {
+    public LocalDate getFecha_entrega() {
         return fecha_entrega;
     }
 
-    public void setFecha_entrega(LocalDateTime fecha_entrega) {
+    public void setFecha_entrega(LocalDate fecha_entrega) {
         this.fecha_entrega = fecha_entrega;
     }
+
     
+
+   
+    
+   
     
     
     
